@@ -8,6 +8,24 @@ const FRAME_COUNT = 200;
 const FRAME_PATH = (i) => `frames/frame_${String(i).padStart(4, "0")}.jpg`;
 const WA_NUMBER = "972535422650";
 
+/* Deep-link (#order etc.): take over from the browser so we can jump AFTER
+ * the frames load and layout settles — otherwise the native anchor jump
+ * fires too early and lands in the wrong place. */
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+function scrollToHashTarget() {
+  const id = (location.hash || "").replace("#", "").trim();
+  if (!id) return;
+  const el = document.getElementById(id);
+  if (!el) return;
+  const jump = () => {
+    const y = el.getBoundingClientRect().top + window.scrollY - 64;
+    window.scrollTo({ top: y, behavior: "auto" });
+  };
+  // Two settle passes: once now, once after intro/reveal transitions kick in.
+  requestAnimationFrame(jump);
+  setTimeout(jump, 220);
+}
+
 const canvas = document.getElementById("frameCanvas");
 const ctx = canvas.getContext("2d", { alpha: false });
 const loader = document.getElementById("loader");
@@ -582,6 +600,7 @@ function onAllLoaded() {
   resizeCanvas();
   drawFrame(frameForScroll());
   if (window.__introReady) window.__introReady(); // let the paint intro wipe away
+  scrollToHashTarget(); // honor #order and other deep-links once layout is ready
 }
 
 /* ---------- Reveal on scroll ----------
