@@ -1,7 +1,8 @@
 /* ============================================================
-   LUMICAS V2 — "ATELIER" engine
-   Quiet loader (real preload %) → scroll-scrubbed plate hero →
-   reveals, count-ups, i18n, order → WhatsApp. Vanilla, no deps.
+   LUMICAS — "POSTER" engine
+   Quiet loader (real preload %) → scroll-scrubbed + DRAG-TO-SPIN
+   hero with idle breathing → reveals, count-ups, i18n,
+   order → WhatsApp. Vanilla, no deps.
    ============================================================ */
 (function () {
   "use strict";
@@ -89,7 +90,7 @@
       setTimeout(function () {
         if (loader) loader.classList.add("is-done");
         doc.body.classList.add("is-booted");
-        drawFrame(currentFrame, true);
+        requestDraw(true);
         // ad deep-links (.../#order): land on the target after layout settles
         if (location.hash) {
           var target = doc.querySelector(location.hash);
@@ -126,26 +127,35 @@
     return null;
   }
 
-  /* ---------- lens canvas ---------- */
+  /* ---------- lens canvas + frame compositor ----------
+     final frame = scroll base + drag spin offset + idle breath.
+     Everything funnels through requestDraw() so scroll, drag and
+     breathing never fight over the canvas. */
   var lens = doc.getElementById("lens");
   var lctx = lens ? lens.getContext("2d") : null;
-  var currentFrame = 1;
   var figCap = doc.getElementById("figCap");
+
+  var scrollBase = 1;      // from scroll position
+  var spinOffset = 0;      // from horizontal drag
+  var breathOffset = 0;    // idle sine
+  var shownFrame = 1;
+
+  function clampFrame(n) { return Math.max(1, Math.min(FRAME_COUNT, Math.round(n))); }
 
   function sizeLens() {
     if (!lens) return;
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     lens.width = Math.round(lens.clientWidth * dpr);
     lens.height = Math.round(lens.clientHeight * dpr);
-    drawFrame(currentFrame, true);
+    requestDraw(true);
   }
 
-  function drawFrame(idx, force) {
+  function draw(idx, force) {
     if (!lctx) return;
     var img = nearestFrame(idx);
     if (!img) return;
-    if (!force && idx === drawFrame._last) return;
-    drawFrame._last = idx;
+    if (!force && idx === draw._last) return;
+    draw._last = idx;
     var cw = lens.width, ch = lens.height;
     var iw = img.naturalWidth, ih = img.naturalHeight;
     var s = Math.max(cw / iw, ch / ih);
@@ -154,20 +164,36 @@
     lctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
   }
 
+  var drawQueued = false;
+  function requestDraw(force) {
+    if (drawQueued) return;
+    drawQueued = true;
+    requestAnimationFrame(function () {
+      drawQueued = false;
+      var next = clampFrame(scrollBase + spinOffset + breathOffset);
+      if (force || next !== shownFrame) {
+        shownFrame = next;
+        draw(next, force);
+        updateFig();
+      }
+    });
+  }
+
   function updateFig() {
     if (!figCap) return;
-    var base = t("fig_scroll"); // e.g. "Scroll — plate 001/200"
-    figCap.textContent = base.replace(/001\/200/, String(currentFrame).padStart(3, "0") + "/200");
+    var base = t("fig_scroll");
+    figCap.textContent = base.replace(/001\/200/, String(shownFrame).padStart(3, "0") + "/200");
   }
 
   /* ---------- scroll orchestration ---------- */
   var hero = doc.getElementById("hero");
-  var heroCopy = doc.getElementById("heroCopy");
+  var heroPoster = doc.getElementById("heroPoster");
   var heroFig = doc.getElementById("heroFig");
   var nav = doc.getElementById("nav");
   var ticking = false;
 
   function onScroll() {
+    markActivity();
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(function () {
@@ -180,19 +206,14 @@
       if (hero) {
         var span = hero.offsetHeight - vh;
         var p = span > 0 ? Math.max(0, Math.min(1, y / span)) : 1;
-        var idx = 1 + Math.round(p * (FRAME_COUNT - 1));
-        if (idx !== currentFrame) {
-          currentFrame = idx;
-          drawFrame(idx);
-          updateFig();
-        }
+        scrollBase = 1 + p * (FRAME_COUNT - 1);
+        requestDraw();
 
-        if (heroCopy && !reduceMotion) {
-          var fade = Math.max(0, 1 - p * 2.6);
-          heroCopy.style.opacity = fade.toFixed(3);
-          heroCopy.style.transform = "translateY(calc(-50% - " + (p * 70) + "px))";
-        } else if (heroCopy) {
-          heroCopy.style.opacity = p > 0.4 ? "0" : "1";
+        if (heroPoster && !reduceMotion) {
+          var fade = Math.max(0, 1 - p * 2.2);
+          heroPoster.style.opacity = fade.toFixed(3);
+        } else if (heroPoster) {
+          heroPoster.style.opacity = p > 0.45 ? "0" : "1";
         }
         if (heroFig) heroFig.style.opacity = p > 0.94 ? "0" : "1";
       }
@@ -200,6 +221,64 @@
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", function () { sizeLens(); onScroll(); });
+
+  /* ---------- drag-to-spin (Car Showroom pattern) ---------- */
+  (function dragSpin() {
+    var sticky = hero ? hero.querySelector(".hero-sticky") : null;
+    if (!sticky || !lens) return;
+    var dragging = false, lastX = 0, moved = 0;
+    var SENS = (isMobile ? 0.35 : 0.22); // px → frames
+
+    sticky.addEventListener("pointerdown", function (e) {
+      if (e.button !== 0 && e.pointerType === "mouse") return;
+      dragging = true; lastX = e.clientX; moved = 0;
+      sticky.classList.add("is-grabbing");
+      markActivity();
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - lastX;
+      lastX = e.clientX;
+      moved += Math.abs(dx);
+      // RTL: dragging toward the hand should feel the same
+      var dir = doc.documentElement.dir === "rtl" ? -1 : 1;
+      spinOffset += dx * SENS * dir;
+      // keep the composite inside range so scroll still has room
+      var total = scrollBase + spinOffset;
+      if (total < 1) spinOffset = 1 - scrollBase;
+      if (total > FRAME_COUNT) spinOffset = FRAME_COUNT - scrollBase;
+      markActivity();
+      requestDraw();
+    }, { passive: true });
+    window.addEventListener("pointerup", function () {
+      if (!dragging) return;
+      dragging = false;
+      sticky.classList.remove("is-grabbing");
+    });
+    // prevent vertical page-scroll hijack only for clearly horizontal touch drags
+    sticky.addEventListener("touchmove", function (e) {
+      if (dragging && moved > 12) e.preventDefault();
+    }, { passive: false });
+  })();
+
+  /* ---------- idle breathing ---------- */
+  var lastActivity = Date.now();
+  function markActivity() {
+    lastActivity = Date.now();
+    if (breathOffset !== 0) { breathOffset = 0; requestDraw(); }
+  }
+  if (!reduceMotion) {
+    (function breathe(ts) {
+      requestAnimationFrame(breathe);
+      if (doc.hidden || !loadDone) return;
+      if (Date.now() - lastActivity < 2500) return;
+      if (!hero) return;
+      var r = hero.getBoundingClientRect();
+      if (r.bottom < window.innerHeight * 0.3) return; // hero off-screen
+      breathOffset = Math.sin((ts || 0) / 900) * 1.6;
+      requestDraw();
+    })(0);
+  }
 
   /* ---------- reveals + count-ups ---------- */
   var io = new IntersectionObserver(function (entries) {
