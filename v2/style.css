@@ -59,11 +59,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 /* small editorial caption */
-.est, .chapter, .fig-cap, .ld-note, .box-t, .trust, .f-note, .f-credit {
+.chapter, .fig-cap, .ld-note, .box-t, .trust, .f-note, .f-credit {
   font-size: .72rem; letter-spacing: .22em; text-transform: uppercase;
   color: var(--muted); font-weight: 500;
 }
-html[lang="he"] .est, html[lang="he"] .chapter, html[lang="he"] .fig-cap,
+html[lang="he"] .chapter, html[lang="he"] .fig-cap,
 html[lang="he"] .ld-note, html[lang="he"] .box-t, html[lang="he"] .trust,
 html[lang="he"] .f-note { letter-spacing: .1em; }
 
@@ -180,14 +180,14 @@ html[lang="he"] .nav-panel a { font-family: "Frank Ruhl Libre", serif; }
   display: grid; gap: 18px; justify-items: center; text-align: center;
   pointer-events: none; z-index: 3;
 }
-.est::before, .chapter::before { content: "— "; color: var(--bronze); }
+.chapter::before { content: "- "; color: var(--bronze); }
 .hero-title {
   font-size: clamp(2.4rem, 7.4vw, 5.6rem);
   line-height: 1.08; font-weight: 500; letter-spacing: -.01em;
   text-wrap: balance; max-width: 16ch;
   text-shadow: 0 0 26px rgba(244, 241, 234, .95), 0 0 60px rgba(244, 241, 234, .75);
 }
-.hero-sub, .est { text-shadow: 0 0 16px rgba(244, 241, 234, .95); }
+.hero-sub { text-shadow: 0 0 16px rgba(244, 241, 234, .95); }
 .hero-title .serif-i { color: var(--bronze); }
 .hero-sub { color: var(--ink-soft); font-size: clamp(.92rem, 2vw, 1.05rem); letter-spacing: .04em; }
 
