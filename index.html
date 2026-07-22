@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- LUMICAS "POSTER": industrial-editorial product poster (Hemlt-inspired). Paper, ink, pixel display type, technical margins. Default lang: Hebrew (RTL). -->
+<!-- LUMICAS V2 - "ATELIER": editorial-luxury eyewear. Paper, ink, serif type, magazine chapters. Default lang: Hebrew (RTL). -->
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -10,8 +10,8 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Handjet:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Frank+Ruhl+Libre:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600&family=Rubik:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body>
 
@@ -70,19 +70,13 @@
         <canvas id="lens" class="lens-canvas" aria-label="LUMICAS glasses - scroll film"></canvas>
         <div class="hero-wash" aria-hidden="true"></div>
 
-        <div class="colgrid" aria-hidden="true"></div>
-
-        <div class="hero-poster" id="heroPoster">
-          <h1 class="mega" aria-label="LUMICAS"><span class="mg-out">LUMI</span><span class="mg-solid">CAS</span></h1>
-          <div class="tech-card">
-            <p class="tech-name" data-i18n="tech_name">LUMICAS ONE</p>
-            <p class="tech-desc" data-i18n="hero_sub">Calls · Music · Voice AI</p>
-            <p class="tech-from"><span data-i18n="from_label">From</span> <b data-i18n="value_price">₪499</b></p>
-          </div>
+        <div class="hero-copy" id="heroCopy">
+          <h1 class="hero-title serif">
+            <span data-i18n="hero_title_a">See the world,</span>
+            <em class="serif-i"><span data-i18n="hero_title_i">differently</span></em><span data-i18n="hero_title_b">.</span>
+          </h1>
+          <p class="hero-sub" data-i18n="hero_sub">Calls · Music · Voice AI</p>
         </div>
-
-        <span class="side-label start" data-i18n="side_a" aria-hidden="true">2026 COLLECTION</span>
-        <span class="side-label end" data-i18n="side_b" aria-hidden="true">AI EYEWEAR</span>
 
         <div class="hero-fig" id="heroFig">
           <span class="fig-cap" id="figCap" data-i18n="fig_scroll">Scroll - plate 001/200</span>
@@ -296,7 +290,7 @@
     <p class="f-credit" data-i18n="credit">AS</p>
   </footer>
 
-  <script src="i18n.js?v=4"></script>
-  <script src="script.js?v=4"></script>
+  <script src="i18n.js?v=5"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>

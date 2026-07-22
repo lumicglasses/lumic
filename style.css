@@ -1,8 +1,7 @@
 /* ============================================================
-   LUMICAS — "POSTER"
-   Industrial-editorial product poster (Hemlt-inspired).
-   Paper & ink, pixel display type (Handjet), technical margins,
-   type-behind-product hero. Nothing neon, nothing "AI".
+   LUMICAS V2 — "ATELIER"
+   Editorial luxury. Paper & ink, serif display, thin rules,
+   magazine chapters, quiet motion. Nothing neon, nothing "AI".
    ============================================================ */
 
 :root {
@@ -18,7 +17,7 @@
   --wa: #128c4b;
 
   /* type */
-  --f-disp: "Handjet", "Rubik", sans-serif; /* pixel-industrial display, covers he/en/ru */
+  --f-serif: "Playfair Display", "Frank Ruhl Libre", serif;
   --f-sans: "Inter", "Rubik", sans-serif;
 
   /* motion — slow, weighted */
@@ -46,12 +45,10 @@ body {
 }
 html[lang="he"] body { font-family: "Rubik", var(--f-sans); }
 
-/* display type — Hemlt mix: .serif = solid pixel block, .serif-i = outline pixel block */
-.serif { font-family: var(--f-disp); font-weight: 700; letter-spacing: .01em; }
-.serif-i {
-  font-family: var(--f-disp); font-style: normal; font-weight: 800;
-  color: transparent; -webkit-text-stroke: 1.5px currentColor;
-}
+.serif { font-family: var(--f-serif); font-weight: 500; }
+.serif-i { font-family: var(--f-serif); font-style: italic; font-weight: 500; }
+html[lang="he"] .serif, html[lang="he"] .serif-i { font-family: "Frank Ruhl Libre", serif; font-style: normal; }
+html[lang="he"] .serif-i { font-weight: 900; }
 
 ::selection { background: var(--ink); color: var(--paper); }
 
@@ -87,7 +84,7 @@ html[lang="he"] .f-note { letter-spacing: .1em; }
 }
 .ld-track { width: min(280px, 60vw); height: 1px; background: var(--rule-soft); overflow: hidden; }
 .ld-fill { height: 100%; width: 0%; background: var(--ink); transition: width .25s linear; }
-.ld-pct { font-family: var(--f-disp); font-size: 1rem; color: var(--muted); }
+.ld-pct { font-family: var(--f-serif); font-style: italic; font-size: 1rem; color: var(--muted); }
 
 /* ============ nav ============ */
 .nav {
@@ -105,7 +102,7 @@ html[lang="he"] .f-note { letter-spacing: .1em; }
 }
 .nav-brand { display: flex; align-items: center; gap: 12px; }
 .nav .mark { width: 46px; color: var(--ink); }
-.wordmark { font-family: var(--f-disp); font-weight: 600; letter-spacing: .24em; font-size: .95rem; }
+.wordmark { font-family: var(--f-serif); font-weight: 600; letter-spacing: .24em; font-size: .95rem; }
 .nav-links { display: flex; align-items: center; gap: clamp(18px, 3vw, 40px); }
 .nav-links a {
   font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft);
@@ -135,13 +132,12 @@ html[lang="he"] .nav-links a { letter-spacing: .06em; }
 .nav-order {
   display: inline-flex; align-items: center;
   border: 1px solid var(--ink);
-  background: var(--ink); color: var(--paper);
   padding: 10px 22px; min-height: 40px;
   font-size: .8rem; letter-spacing: .14em; text-transform: uppercase;
   transition: background var(--t-fast), color var(--t-fast);
 }
 html[lang="he"] .nav-order { letter-spacing: .06em; }
-.nav-order:hover { background: transparent; color: var(--ink); }
+.nav-order:hover { background: var(--ink); color: var(--paper); }
 
 .nav-toggle { display: none; width: 44px; height: 44px; position: relative; }
 .nav-toggle span {
@@ -163,78 +159,41 @@ html[lang="he"] .nav-order { letter-spacing: .06em; }
 }
 .nav-panel.is-open { transform: none; opacity: 1; }
 .nav-panel a {
-  padding: 14px 0; font-family: var(--f-disp); font-size: 1.3rem;
+  padding: 14px 0; font-family: var(--f-serif); font-size: 1.3rem;
   border-bottom: 1px solid var(--rule-soft);
 }
+html[lang="he"] .nav-panel a { font-family: "Frank Ruhl Libre", serif; }
 .nav-panel a:last-child { border-bottom: 0; }
 
 /* ============ hero ============ */
 .hero { position: relative; height: 320vh; }
-.hero-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.hero-sticky {
+  position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+  cursor: grab; touch-action: pan-y; /* drag-to-spin affordance */
+}
+.hero-sticky.is-grabbing { cursor: grabbing; }
 .lens-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero-wash {
   position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(to bottom, rgba(244, 241, 234, .8), transparent 26%, transparent 72%, rgba(244, 241, 234, .9));
 }
 
-/* faint column grid over the stage (Hemlt) */
-.colgrid {
-  position: absolute; inset: 0; pointer-events: none; z-index: 2;
-  background:
-    repeating-linear-gradient(to right,
-      transparent 0, transparent calc(100% / 6 - 1px),
-      rgba(22, 19, 15, .07) calc(100% / 6 - 1px), rgba(22, 19, 15, .07) calc(100% / 6));
-  mix-blend-mode: multiply;
+.hero-copy {
+  position: absolute; inset-inline: var(--gutter); top: 50%;
+  transform: translateY(-50%);
+  display: grid; gap: 18px; justify-items: center; text-align: center;
+  pointer-events: none; z-index: 3;
 }
-
-/* drag affordance */
-.hero-sticky { cursor: grab; touch-action: pan-y; }
-.hero-sticky.is-grabbing { cursor: grabbing; }
-
-/* poster layer: giant word prints over the photo; multiply makes the
-   dark glasses swallow the letters → product-in-front-of-type illusion */
-.hero-poster {
-  position: absolute; inset: 0; z-index: 3;
-  pointer-events: none;
-  display: grid; place-items: center;
+.chapter::before { content: "- "; color: var(--bronze); }
+.hero-title {
+  font-size: clamp(2.4rem, 7.4vw, 5.6rem);
+  line-height: 1.08; font-weight: 500; letter-spacing: -.01em;
+  text-wrap: balance; max-width: 16ch;
+  text-shadow: 0 0 26px rgba(244, 241, 234, .95), 0 0 60px rgba(244, 241, 234, .75);
 }
-.mega {
-  font-family: var(--f-disp); font-weight: 900;
-  font-size: clamp(5.2rem, 19vw, 17rem);
-  line-height: 1; letter-spacing: .01em;
-  mix-blend-mode: multiply; color: var(--ink);
-  white-space: nowrap; user-select: none;
-  direction: ltr; /* brand word stays Latin in every language */
-}
-.mega .mg-out { color: transparent; -webkit-text-stroke: 3px var(--ink); }
-.mega .mg-solid { color: var(--ink); }
-
-.tech-card {
-  position: absolute; bottom: clamp(76px, 12vh, 110px); inset-inline-start: var(--gutter);
-  max-width: 300px; display: grid; gap: 6px;
-  border-inline-start: 2px solid var(--ink);
-  padding-inline-start: 16px;
-  text-align: start;
-}
-.tech-name {
-  font-family: var(--f-disp); font-weight: 800; font-size: 1.15rem;
-  letter-spacing: .06em; text-transform: uppercase;
-}
-.tech-desc { color: var(--ink-soft); font-size: .9rem; line-height: 1.5; }
-.tech-from { font-size: .85rem; color: var(--ink-soft); margin-top: 4px; }
-.tech-from b { font-family: var(--f-disp); font-weight: 800; font-size: 1.35rem; color: var(--ink); margin-inline-start: 4px; }
-
-/* rotated margin labels (Hemlt) */
-.side-label {
-  position: absolute; top: 50%; z-index: 3;
-  font-size: .68rem; letter-spacing: .3em; text-transform: uppercase;
-  color: var(--ink-soft); white-space: nowrap;
-}
-html[lang="he"] .side-label { letter-spacing: .12em; }
-.side-label.start { inset-inline-start: 14px; transform: translateY(-50%) rotate(-90deg); transform-origin: center; }
-.side-label.end { inset-inline-end: 14px; transform: translateY(-50%) rotate(90deg); transform-origin: center; }
-html[dir="rtl"] .side-label.start { transform: translateY(-50%) rotate(90deg); }
-html[dir="rtl"] .side-label.end { transform: translateY(-50%) rotate(-90deg); }
+.hero-sub { text-shadow: 0 0 16px rgba(244, 241, 234, .95); }
+.hero-title .serif-i { color: var(--bronze); }
+.hero-sub { color: var(--ink-soft); font-size: clamp(.92rem, 2vw, 1.05rem); letter-spacing: .04em; }
 
 .hero-fig {
   position: absolute; bottom: 34px; inset-inline-end: var(--gutter); z-index: 3;
@@ -249,12 +208,7 @@ html[dir="rtl"] .side-label.end { transform: translateY(-50%) rotate(-90deg); }
   max-width: 1200px; margin-inline: auto;
   padding: clamp(80px, 12vh, 150px) var(--gutter);
 }
-.chapter {
-  display: inline-block; margin-bottom: 22px;
-  border: 1.5px solid var(--ink); color: var(--ink);
-  padding: 5px 12px 4px;
-  font-family: var(--f-disp); font-weight: 600; font-size: .78rem;
-}
+.chapter { display: block; margin-bottom: 22px; }
 .sec-title {
   font-size: clamp(1.8rem, 4.4vw, 3.2rem); line-height: 1.15;
   font-weight: 500; letter-spacing: -.01em;
@@ -394,8 +348,9 @@ html[lang="he"] .sp-u { letter-spacing: .06em; }
   list-style: none; cursor: pointer;
   display: flex; justify-content: space-between; align-items: center; gap: 16px;
   padding: 20px 0; min-height: 44px;
-  font-family: var(--f-disp); font-size: 1.12rem; font-weight: 500;
+  font-family: var(--f-serif); font-size: 1.12rem; font-weight: 500;
 }
+html[lang="he"] .qa summary { font-family: "Frank Ruhl Libre", serif; font-weight: 700; }
 .qa summary::-webkit-details-marker { display: none; }
 .qa summary:hover { color: var(--bronze); }
 .qa-x { position: relative; width: 13px; height: 13px; flex: 0 0 auto; }
@@ -425,7 +380,8 @@ html[lang="he"] .sp-u { letter-spacing: .06em; }
 html[lang="he"] .o-row dt { letter-spacing: .08em; }
 .o-row dd { font-weight: 500; }
 .price { font-size: clamp(1.7rem, 3.4vw, 2.4rem); font-weight: 600; }
-.rating { margin-top: 18px; color: #d8a45f; font-family: var(--f-disp); }
+.rating { margin-top: 18px; color: #d8a45f; font-family: var(--f-serif); font-style: italic; }
+html[lang="he"] .rating { font-family: "Frank Ruhl Libre", serif; font-style: normal; }
 .box-list { margin-top: 26px; }
 .box-t { color: rgba(244, 241, 234, .55); margin-bottom: 10px; }
 .box-list ul { list-style: none; display: grid; gap: 7px; }
@@ -492,10 +448,6 @@ html[lang="he"] .of-field span { letter-spacing: .07em; }
   .nav-toggle { display: block; }
   .hero { height: 250vh; }
   .hero-fig { inset-inline: var(--gutter); justify-content: center; }
-  .side-label { display: none; }
-  .mega { font-size: clamp(3.6rem, 21vw, 6rem); }
-  .tech-card { bottom: 96px; max-width: 240px; }
-  .tech-desc { display: none; }
   .plate video { aspect-ratio: 4 / 4.6; }
   .collage { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 130px; }
   .g1 { grid-column: 1 / -1; grid-row: span 2; }

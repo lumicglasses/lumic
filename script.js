@@ -187,7 +187,8 @@
 
   /* ---------- scroll orchestration ---------- */
   var hero = doc.getElementById("hero");
-  var heroPoster = doc.getElementById("heroPoster");
+  // ATELIER markup uses #heroCopy; POSTER used #heroPoster — support both
+  var heroPoster = doc.getElementById("heroPoster") || doc.getElementById("heroCopy");
   var heroFig = doc.getElementById("heroFig");
   var nav = doc.getElementById("nav");
   var ticking = false;
@@ -212,6 +213,9 @@
         if (heroPoster && !reduceMotion) {
           var fade = Math.max(0, 1 - p * 2.2);
           heroPoster.style.opacity = fade.toFixed(3);
+          if (heroPoster.id === "heroCopy") {
+            heroPoster.style.transform = "translateY(calc(-50% - " + (p * 70) + "px))";
+          }
         } else if (heroPoster) {
           heroPoster.style.opacity = p > 0.45 ? "0" : "1";
         }
