@@ -1,59 +1,31 @@
 <!DOCTYPE html>
-<!-- LUMICAS V2 — "LENS OS": spatial HUD experience. You're not looking AT the glasses, you're looking THROUGH them. Default lang: Hebrew (RTL). -->
+<!-- LUMICAS V2 — "ATELIER": editorial-luxury eyewear. Paper, ink, serif type, magazine chapters. Default lang: Hebrew (RTL). -->
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title data-i18n="meta_title">LUMICAS — LENS OS</title>
+  <title data-i18n="meta_title">LUMICAS</title>
   <meta name="description" content="" data-i18n-content="meta_desc" />
-  <meta name="theme-color" content="#030510" />
+  <meta name="theme-color" content="#f4f1ea" />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;800&family=Exo+2:wght@300;400;500;600;700&family=Rubik:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Frank+Ruhl+Libre:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600&family=Rubik:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body>
 
-  <!-- ===== Canvas layers ===== -->
-  <canvas id="stars" class="stars" aria-hidden="true"></canvas>
-  <div class="grain" aria-hidden="true"></div>
-  <div id="cursor" class="cursor" aria-hidden="true"><span class="c-dot"></span><span class="c-ring"></span></div>
-
-  <!-- ===== Boot sequence ===== -->
-  <div id="boot" class="boot" role="status" aria-live="polite">
-    <div class="boot-frame" aria-hidden="true">
-      <i class="bk tl"></i><i class="bk tr"></i><i class="bk bl"></i><i class="bk br"></i>
+  <!-- ===== Loader: quiet, editorial ===== -->
+  <div id="loader" class="loader" role="status" aria-live="polite">
+    <div class="ld-inner">
+      <div class="ld-word serif">LUMICAS</div>
+      <div class="ld-note" data-i18n="load_note">Collection No. 01</div>
+      <div class="ld-track"><div id="ldFill" class="ld-fill"></div></div>
+      <div class="ld-pct" id="ldPct">0</div>
     </div>
-    <div class="boot-core">
-      <svg class="boot-mark" viewBox="0 0 72 28" aria-hidden="true">
-        <g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="7" width="24" height="17" rx="6.5"/>
-          <rect x="45" y="7" width="24" height="17" rx="6.5"/>
-          <path d="M27 12 C32 8, 40 8, 45 12"/>
-          <path d="M3 11 L0 9"/><path d="M69 11 L72 9"/>
-        </g>
-        <g class="mk-acc" stroke-width="1.7" stroke-linecap="round">
-          <path d="M57 11.5 L57 8.8"/><path d="M57 19.7 L57 17"/>
-          <path d="M52.8 15.5 L50.6 15.5"/><path d="M63.4 15.5 L61.2 15.5"/>
-        </g>
-        <circle class="mk-dot" cx="57" cy="15.5" r="2.3"/>
-      </svg>
-      <div class="boot-word">LUMICAS</div>
-      <div id="bootLines" class="boot-lines" aria-hidden="true"></div>
-      <div class="boot-progress">
-        <div class="boot-track"><div id="bootFill" class="boot-fill"></div></div>
-        <div class="boot-meta"><span id="bootPct">0%</span><span id="bootReady" class="boot-ready" data-i18n="boot_ready">SYSTEM READY</span></div>
-      </div>
-    </div>
-    <div class="boot-scan" aria-hidden="true"></div>
   </div>
 
-  <!-- ===== Site HUD chrome (fixed) ===== -->
-  <div class="hud-chrome" aria-hidden="true">
-    <i class="hud-bk tl"></i><i class="hud-bk tr"></i><i class="hud-bk bl"></i><i class="hud-bk br"></i>
-  </div>
-  <div class="scroll-rail" aria-hidden="true"><div id="railFill" class="rail-fill"></div></div>
+  <div class="page-rule top" aria-hidden="true"></div>
 
   <!-- ===== Nav ===== -->
   <header class="nav" id="nav">
@@ -65,20 +37,13 @@
           <path d="M27 12 C32 8, 40 8, 45 12"/>
           <path d="M3 11 L0 9"/><path d="M69 11 L72 9"/>
         </g>
-        <g class="mk-acc" stroke-width="1.7" stroke-linecap="round">
-          <path d="M57 11.5 L57 8.8"/><path d="M57 19.7 L57 17"/>
-          <path d="M52.8 15.5 L50.6 15.5"/><path d="M63.4 15.5 L61.2 15.5"/>
-        </g>
-        <circle class="mk-dot" cx="57" cy="15.5" r="2.3"/>
       </svg>
       <span class="wordmark">LUMICAS</span>
-      <span class="os-tag">LENS&nbsp;OS</span>
     </a>
     <nav class="nav-links" aria-label="ניווט">
       <a href="#capabilities" data-i18n="nav_features">Features</a>
       <a href="#exp1" data-i18n="nav_experience">Experience</a>
       <a href="#specs" data-i18n="nav_specs">Specs</a>
-      <a href="#order" class="nav-order" data-i18n="nav_cta">Order</a>
     </nav>
     <div class="nav-side">
       <div class="lang" id="langSwitch" role="group" aria-label="Language">
@@ -86,6 +51,7 @@
         <button type="button" data-lang="en">EN</button>
         <button type="button" data-lang="ru">RU</button>
       </div>
+      <a href="#order" class="nav-order" data-i18n="nav_cta">Order</a>
       <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navPanel" aria-label="תפריט"><span></span><span></span></button>
     </div>
   </header>
@@ -98,168 +64,167 @@
 
   <main id="top">
 
-    <!-- ===== HERO: scroll-scrubbed lens view ===== -->
+    <!-- ===== HERO: scroll-scrubbed plate ===== -->
     <section class="hero" id="hero">
       <div class="hero-sticky">
-        <canvas id="lens" class="lens-canvas" aria-label="LUMICAS glasses — scroll video"></canvas>
-        <div class="lens-vignette" aria-hidden="true"></div>
+        <canvas id="lens" class="lens-canvas" aria-label="LUMICAS glasses — scroll film"></canvas>
+        <div class="hero-wash" aria-hidden="true"></div>
 
-        <!-- HUD overlay -->
-        <div class="lens-hud" aria-hidden="true">
-          <div class="hud-row top">
-            <span class="hud-cell mono"><i class="hud-dot"></i><span data-i18n="hud_sys">LENS OS</span></span>
-            <span class="hud-cell mono" data-i18n="hud_link">LINK — STABLE</span>
-            <span class="hud-cell mono"><span data-i18n="hud_batt">BATT</span>&nbsp;<b id="hudBatt">98%</b></span>
-          </div>
-          <div class="hud-row bottom">
-            <span class="hud-cell mono"><span data-i18n="hud_frame">FRAME</span>&nbsp;<b id="hudFrame">0001</b>/0200</span>
-            <span class="hud-cell mono" data-i18n="hud_mode">MODE — SCAN</span>
-            <span class="hud-cell mono" id="hudAz">AZ +000.0°</span>
-          </div>
-          <i class="lens-bk tl"></i><i class="lens-bk tr"></i><i class="lens-bk bl"></i><i class="lens-bk br"></i>
-          <div class="reticle"><i></i><i></i></div>
-          <div class="scanline"></div>
-        </div>
-
-        <!-- Titles that travel with scroll -->
         <div class="hero-copy" id="heroCopy">
-          <p class="kicker mono" data-i18n="hero_kicker">AI SMART EYEWEAR</p>
-          <h1 class="hero-title">
-            <span class="ht-line" data-i18n="hero_title_a">See the world.</span>
-            <span class="ht-line ht-glow" data-i18n="hero_title_b">With a layer of smart.</span>
+          <p class="est" data-i18n="hero_est">AI Eyewear — 2026 Collection</p>
+          <h1 class="hero-title serif">
+            <span data-i18n="hero_title_a">See the world,</span>
+            <em class="serif-i"><span data-i18n="hero_title_i">differently</span></em><span data-i18n="hero_title_b">.</span>
           </h1>
           <p class="hero-sub" data-i18n="hero_sub">Calls · Music · Voice AI</p>
         </div>
 
-        <div class="hero-hint mono" id="heroHint">
-          <span data-i18n="hud_scroll">SCROLL TO ENTER</span>
-          <i class="hint-arrow" aria-hidden="true"></i>
+        <div class="hero-fig" id="heroFig">
+          <span class="fig-cap" id="figCap" data-i18n="fig_scroll">Scroll — plate 001/200</span>
+          <span class="fig-line" aria-hidden="true"></span>
         </div>
       </div>
     </section>
 
-    <!-- ===== Statement: kinetic type ===== -->
-    <section class="statement section" id="statement">
-      <p class="eyebrow mono" data-i18n="st_eyebrow">The idea</p>
-      <h2 class="st-type" aria-label="">
-        <span class="st-row"><span class="st-word ghost" data-i18n="st_l1">Your phone</span>&nbsp;<span class="st-word" data-i18n="st_l2">stays in your pocket.</span></span>
-        <span class="st-row"><span class="st-word ghost" data-i18n="st_l3">The moment</span>&nbsp;<span class="st-word holo" data-i18n="st_l4">stays in front of you.</span></span>
+    <!-- ===== Chapter 01: manifesto ===== -->
+    <section class="mani section" id="statement">
+      <p class="chapter" data-i18n="ch01">Chapter 01 — The idea</p>
+      <h2 class="mani-type serif">
+        <span class="m-row"><span class="m-word ghost" data-i18n="mani_l1">Your phone</span> <span class="m-word" data-i18n="mani_l2">stays in your pocket.</span></span>
+        <span class="m-row"><span class="m-word ghost" data-i18n="mani_l3">The moment</span> <em class="m-word serif-i" data-i18n="mani_l4">stays in front of you.</em></span>
       </h2>
-      <p class="st-desc" data-i18n="st_desc"></p>
+      <p class="mani-desc" data-i18n="mani_desc"></p>
     </section>
 
-    <!-- ===== Capabilities: bento ===== -->
+    <!-- ===== Chapter 02: capabilities (editorial index) ===== -->
     <section class="cap section" id="capabilities">
-      <p class="eyebrow mono" data-i18n="cap_eyebrow">What's inside</p>
-      <h2 class="sec-title" data-i18n="cap_title">A full system. One frame.</h2>
-      <div class="bento">
-        <article class="cell big tilt reveal">
-          <div class="cell-scan" aria-hidden="true"></div>
-          <div class="big-num"><span class="n holo" data-i18n="cap_big_n">6</span><span class="u" data-i18n="cap_big_u">hours</span></div>
-          <p class="big-l" data-i18n="cap_big_l"></p>
-        </article>
-        <article class="cell tilt reveal">
-          <div class="cell-scan" aria-hidden="true"></div>
-          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4l2 5-3 2c1 2.5 3 4.5 5.5 5.5l2-3 5 2v4a2 2 0 0 1-2 2C10 21.5 2.5 14 2.5 6a2 2 0 0 1 2-2Z" transform="scale(0.9) translate(1.2 1.2)"/></svg>
-          <h3 data-i18n="cap1">Hands-free calls</h3><p data-i18n="cap1_d"></p>
-        </article>
-        <article class="cell tilt reveal">
-          <div class="cell-scan" aria-hidden="true"></div>
-          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-          <h3 data-i18n="cap2">Music anywhere</h3><p data-i18n="cap2_d"></p>
-        </article>
-        <article class="cell tilt reveal">
-          <div class="cell-scan" aria-hidden="true"></div>
-          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7v3a7 7 0 0 1-14 0V9a7 7 0 0 1 7-7Z"/><path d="M12 19v3"/><path d="M8 22h8"/></svg>
-          <h3 data-i18n="cap3">Voice AI assistant</h3><p data-i18n="cap3_d"></p>
-        </article>
-        <article class="cell tilt reveal">
-          <div class="cell-scan" aria-hidden="true"></div>
-          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>
-          <h3 data-i18n="cap4">UV lenses</h3><p data-i18n="cap4_d"></p>
-        </article>
-        <article class="cell tilt reveal">
-          <div class="cell-scan" aria-hidden="true"></div>
-          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="8" width="17" height="8" rx="2"/><path d="M22 11v2"/><path d="M6 11v2M10 11v2"/></svg>
-          <h3 data-i18n="cap5">All-day battery</h3><p data-i18n="cap5_d"></p>
-        </article>
-        <article class="cell tilt reveal">
-          <div class="cell-scan" aria-hidden="true"></div>
-          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 6.4C17.5 4.4 14 4.5 12 6.5c-2-2-5.5-2.1-8.2-.1C1 8.5 1.6 12.6 4 15l8 7 8-7c2.4-2.4 3-6.5.2-8.6Z" transform="scale(0.85) translate(2 1.5)" fill="none"/><path d="M7 12c2-3 8-3 10 0" /></svg>
-          <h3 data-i18n="cap6">Featherlight</h3><p data-i18n="cap6_d"></p>
-        </article>
+      <div class="cap-head">
+        <p class="chapter" data-i18n="ch02">Chapter 02 — Features</p>
+        <h2 class="sec-title serif" data-i18n="cap_title">Six ways to stay present</h2>
       </div>
+      <ol class="cap-list">
+        <li class="cap-row reveal">
+          <span class="c-idx serif-i">01</span>
+          <h3 data-i18n="cap1">Hands-free calls</h3>
+          <p data-i18n="cap1_d"></p>
+        </li>
+        <li class="cap-row reveal">
+          <span class="c-idx serif-i">02</span>
+          <h3 data-i18n="cap2">Music anywhere</h3>
+          <p data-i18n="cap2_d"></p>
+        </li>
+        <li class="cap-row reveal">
+          <span class="c-idx serif-i">03</span>
+          <h3 data-i18n="cap3">Voice AI assistant</h3>
+          <p data-i18n="cap3_d"></p>
+        </li>
+        <li class="cap-row reveal">
+          <span class="c-idx serif-i">04</span>
+          <h3 data-i18n="cap4">UV lenses</h3>
+          <p data-i18n="cap4_d"></p>
+        </li>
+        <li class="cap-row reveal">
+          <span class="c-idx serif-i">05</span>
+          <h3 data-i18n="cap5">All-day battery</h3>
+          <p data-i18n="cap5_d"></p>
+        </li>
+        <li class="cap-row reveal">
+          <span class="c-idx serif-i">06</span>
+          <h3 data-i18n="cap6">Featherlight</h3>
+          <p data-i18n="cap6_d"></p>
+        </li>
+      </ol>
     </section>
 
-    <!-- ===== Experience 1: voice (video) ===== -->
+    <!-- ===== Chapter 03: voice (video plate) ===== -->
     <section class="exp section" id="exp1">
       <div class="exp-copy reveal">
-        <p class="eyebrow mono" data-i18n="exp1_eyebrow">Voice</p>
-        <h2 class="sec-title" data-i18n="exp1_title">Every command. By voice.</h2>
+        <p class="chapter" data-i18n="ch03">Chapter 03 — Voice</p>
+        <h2 class="sec-title serif" data-i18n="exp1_title">Every command, spoken.</h2>
         <p class="exp-desc" data-i18n="exp1_desc"></p>
-        <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       </div>
-      <figure class="exp-media tilt reveal">
-        <div class="media-glass">
+      <figure class="exp-media reveal">
+        <div class="plate">
           <video src="../media/feature1.mp4" poster="../media/feature1-poster.jpg" muted loop playsinline preload="metadata"></video>
-          <div class="media-hud mono" aria-hidden="true"><span>REC ●</span><span class="m-tag" data-i18n="exp1_eyebrow">Voice</span></div>
-          <button class="sound mono" type="button" data-i18n-aria="sound_aria"><span class="s-ic" aria-hidden="true"></span><span class="s-label" data-i18n="sound_off">SOUND — OFF</span></button>
+          <button class="sound" type="button" data-i18n-aria="sound_aria"><span class="s-ic" aria-hidden="true"></span><span class="s-label" data-i18n="sound_off">Sound off</span></button>
         </div>
+        <figcaption class="fig-cap" data-i18n="fig02">Plate 02 — daily use</figcaption>
       </figure>
     </section>
 
-    <!-- ===== Experience 2: design (video) ===== -->
+    <!-- ===== Marquee ===== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="mq-track" id="mqTrack">
+        <span class="mq serif-i" data-i18n="marquee_a">See differently</span><span class="mq-dot">·</span>
+        <span class="mq serif" data-i18n="marquee_b">LUMICAS</span><span class="mq-dot">·</span>
+        <span class="mq serif-i" data-i18n="marquee_a">See differently</span><span class="mq-dot">·</span>
+        <span class="mq serif" data-i18n="marquee_b">LUMICAS</span><span class="mq-dot">·</span>
+        <span class="mq serif-i" data-i18n="marquee_a">See differently</span><span class="mq-dot">·</span>
+        <span class="mq serif" data-i18n="marquee_b">LUMICAS</span><span class="mq-dot">·</span>
+      </div>
+    </div>
+
+    <!-- ===== Chapter 04: design (video plate, flipped) ===== -->
     <section class="exp flip section" id="exp2">
       <div class="exp-copy reveal">
-        <p class="eyebrow mono" data-i18n="exp2_eyebrow">Design</p>
-        <h2 class="sec-title" data-i18n="exp2_title">Designed to be seen.</h2>
+        <p class="chapter" data-i18n="ch04">Chapter 04 — Design</p>
+        <h2 class="sec-title serif" data-i18n="exp2_title">Designed to be seen.</h2>
         <p class="exp-desc" data-i18n="exp2_desc"></p>
       </div>
-      <figure class="exp-media tilt reveal">
-        <div class="media-glass">
+      <figure class="exp-media reveal">
+        <div class="plate">
           <video src="../media/feature2.mp4" poster="../media/feature2-poster.jpg" muted loop playsinline preload="metadata"></video>
-          <div class="media-hud mono" aria-hidden="true"><span>LIVE ●</span><span class="m-tag" data-i18n="exp2_eyebrow">Design</span></div>
-          <button class="sound mono" type="button" data-i18n-aria="sound_aria"><span class="s-ic" aria-hidden="true"></span><span class="s-label" data-i18n="sound_off">SOUND — OFF</span></button>
+          <button class="sound" type="button" data-i18n-aria="sound_aria"><span class="s-ic" aria-hidden="true"></span><span class="s-label" data-i18n="sound_off">Sound off</span></button>
         </div>
+        <figcaption class="fig-cap" data-i18n="fig03">Plate 03 — finishing details</figcaption>
       </figure>
     </section>
 
-    <!-- ===== Filmstrip ===== -->
-    <section class="film section" id="film">
-      <p class="eyebrow mono" data-i18n="film_eyebrow">The experience</p>
-      <h2 class="sec-title" data-i18n="film_title">See different.</h2>
-      <div class="strip" id="strip">
-        <figure class="shot"><img src="../frames/frame_0012.jpg" alt="LUMICAS" loading="lazy" /><figcaption class="mono">SC-012</figcaption></figure>
-        <figure class="shot"><img src="../frames/frame_0044.jpg" alt="LUMICAS" loading="lazy" /><figcaption class="mono">SC-044</figcaption></figure>
-        <figure class="shot"><img src="../frames/frame_0077.jpg" alt="LUMICAS" loading="lazy" /><figcaption class="mono">SC-077</figcaption></figure>
-        <figure class="shot"><img src="../frames/frame_0110.jpg" alt="LUMICAS" loading="lazy" /><figcaption class="mono">SC-110</figcaption></figure>
-        <figure class="shot"><img src="../frames/frame_0143.jpg" alt="LUMICAS" loading="lazy" /><figcaption class="mono">SC-143</figcaption></figure>
-        <figure class="shot"><img src="../frames/frame_0168.jpg" alt="LUMICAS" loading="lazy" /><figcaption class="mono">SC-168</figcaption></figure>
-        <figure class="shot"><img src="../frames/frame_0195.jpg" alt="LUMICAS" loading="lazy" /><figcaption class="mono">SC-195</figcaption></figure>
+    <!-- ===== Chapter 05: gallery collage ===== -->
+    <section class="gal section" id="gallery">
+      <p class="chapter" data-i18n="ch05">Chapter 05 — Gallery</p>
+      <h2 class="sec-title serif" data-i18n="gal_title">Views.</h2>
+      <div class="collage">
+        <figure class="g g1 reveal"><img src="../frames/frame_0012.jpg" alt="LUMICAS" loading="lazy" /><figcaption class="fig-cap">I</figcaption></figure>
+        <figure class="g g2 reveal"><img src="../frames/frame_0077.jpg" alt="LUMICAS" loading="lazy" /><figcaption class="fig-cap">II</figcaption></figure>
+        <figure class="g g3 reveal"><img src="../frames/frame_0110.jpg" alt="LUMICAS" loading="lazy" /><figcaption class="fig-cap">III</figcaption></figure>
+        <figure class="g g4 reveal"><img src="../frames/frame_0155.jpg" alt="LUMICAS" loading="lazy" /><figcaption class="fig-cap">IV</figcaption></figure>
+        <figure class="g g5 reveal"><img src="../frames/frame_0195.jpg" alt="LUMICAS" loading="lazy" /><figcaption class="fig-cap">V</figcaption></figure>
       </div>
     </section>
 
-    <!-- ===== Specs ===== -->
+    <!-- ===== Chapter 06: specs table ===== -->
     <section class="specs section" id="specs">
-      <p class="eyebrow mono" data-i18n="specs_eyebrow">Specs</p>
-      <h2 class="sec-title" data-i18n="specs_title">The numbers behind the magic</h2>
-      <div class="spec-grid">
-        <div class="spec reveal"><div class="sp-v"><span class="n" data-count="6" data-i18n="spec1_n">6</span><span class="u" data-i18n="spec1_u">hrs</span></div><div class="sp-l" data-i18n="spec1_l">Battery</div></div>
-        <div class="spec reveal"><div class="sp-v"><span class="n" data-count="32" data-i18n="spec2_n">32</span><span class="u" data-i18n="spec2_u">g</span></div><div class="sp-l" data-i18n="spec2_l">Weight</div></div>
-        <div class="spec reveal"><div class="sp-v"><span class="n holo" data-i18n="spec3_n">UV</span></div><div class="sp-l" data-i18n="spec3_l">Protection</div></div>
-        <div class="spec reveal"><div class="sp-v"><span class="n" data-i18n="spec4_n">IPX4</span></div><div class="sp-l" data-i18n="spec4_l">Splash</div></div>
-      </div>
-      <div class="trust mono reveal">
-        <span data-i18n="trust_ship">Free shipping</span><i>·</i>
-        <span data-i18n="trust_returns">7-day returns</span><i>·</i>
+      <p class="chapter" data-i18n="ch06">Chapter 06 — Specifications</p>
+      <h2 class="sec-title serif" data-i18n="specs_title">The fine print</h2>
+      <dl class="spec-table">
+        <div class="sp-row reveal">
+          <dt><span class="sp-n serif" data-count="6" data-i18n="spec1_n">6</span><span class="sp-u" data-i18n="spec1_u">hours</span></dt>
+          <dd data-i18n="spec1_l">Battery</dd>
+        </div>
+        <div class="sp-row reveal">
+          <dt><span class="sp-n serif" data-count="32" data-i18n="spec2_n">32</span><span class="sp-u" data-i18n="spec2_u">grams</span></dt>
+          <dd data-i18n="spec2_l">Weight</dd>
+        </div>
+        <div class="sp-row reveal">
+          <dt><span class="sp-n serif" data-i18n="spec3_n">UV</span><span class="sp-u" data-i18n="spec3_u">400</span></dt>
+          <dd data-i18n="spec3_l">Protection</dd>
+        </div>
+        <div class="sp-row reveal">
+          <dt><span class="sp-n serif" data-i18n="spec4_n">IPX4</span><span class="sp-u" data-i18n="spec4_u"></span></dt>
+          <dd data-i18n="spec4_l">Splash</dd>
+        </div>
+      </dl>
+      <div class="trust reveal">
+        <span data-i18n="trust_ship">Free shipping</span><i aria-hidden="true">—</i>
+        <span data-i18n="trust_returns">7-day returns</span><i aria-hidden="true">—</i>
         <span data-i18n="trust_count">2,400+ customers</span>
       </div>
     </section>
 
     <!-- ===== FAQ ===== -->
     <section class="faq section" id="faq">
-      <p class="eyebrow mono" data-i18n="faq_eyebrow">FAQ</p>
-      <h2 class="sec-title" data-i18n="faq_title">Everything you wanted to know</h2>
+      <h2 class="sec-title serif" data-i18n="faq_title">Questions, answered</h2>
       <div class="faq-list">
         <details class="qa reveal"><summary><span data-i18n="faq1_q"></span><i class="qa-x" aria-hidden="true"></i></summary><p data-i18n="faq1_a"></p></details>
         <details class="qa reveal"><summary><span data-i18n="faq2_q"></span><i class="qa-x" aria-hidden="true"></i></summary><p data-i18n="faq2_a"></p></details>
@@ -268,63 +233,65 @@
       </div>
     </section>
 
-    <!-- ===== Order ===== -->
-    <section class="order section" id="order">
-      <div class="order-glass tilt-lite">
-        <div class="order-info">
-          <p class="eyebrow mono" data-i18n="order_eyebrow">Order</p>
-          <h2 class="sec-title" data-i18n="order_title">Ready to wear the future?</h2>
-          <dl class="o-rows">
-            <div class="o-row"><dt class="mono" data-i18n="label_price">Price</dt><dd class="price holo" data-i18n="value_price">₪499</dd></div>
-            <div class="o-row"><dt class="mono" data-i18n="label_ship">Shipping</dt><dd data-i18n="value_ship"></dd></div>
-            <div class="o-row"><dt class="mono" data-i18n="label_wa">WhatsApp</dt><dd dir="ltr">053-542-2650</dd></div>
-          </dl>
-          <div class="rating mono" data-i18n="rating_text">4.9 / 5</div>
-          <div class="box-list">
-            <p class="mono box-t" data-i18n="box_title">What's in the box</p>
-            <ul>
-              <li data-i18n="box1"></li><li data-i18n="box2"></li><li data-i18n="box3"></li><li data-i18n="box4"></li><li data-i18n="box5"></li>
-            </ul>
+    <!-- ===== Chapter 07: order (ink finale) ===== -->
+    <section class="order" id="order">
+      <div class="order-inner section">
+        <p class="chapter light" data-i18n="ch07">Chapter 07 — Order</p>
+        <h2 class="order-title serif">
+          <span data-i18n="order_title_a">Ready to wear</span>
+          <em class="serif-i" data-i18n="order_title_i">the future</em><span data-i18n="order_title_b">?</span>
+        </h2>
+        <div class="order-grid">
+          <div class="order-info">
+            <dl class="o-rows">
+              <div class="o-row"><dt data-i18n="label_price">Price</dt><dd class="price serif" data-i18n="value_price">₪499</dd></div>
+              <div class="o-row"><dt data-i18n="label_ship">Shipping</dt><dd data-i18n="value_ship"></dd></div>
+              <div class="o-row"><dt data-i18n="label_wa">WhatsApp</dt><dd dir="ltr">053-542-2650</dd></div>
+            </dl>
+            <p class="rating" data-i18n="rating_text">4.9 / 5</p>
+            <div class="box-list">
+              <p class="box-t" data-i18n="box_title">What's in the box</p>
+              <ul>
+                <li data-i18n="box1"></li><li data-i18n="box2"></li><li data-i18n="box3"></li><li data-i18n="box4"></li><li data-i18n="box5"></li>
+              </ul>
+            </div>
           </div>
+          <form class="order-form" id="orderForm" novalidate>
+            <div class="of-grid">
+              <label class="of-field"><span data-i18n="ph_first">First name</span><input id="ofFirst" name="first" type="text" autocomplete="given-name" required /></label>
+              <label class="of-field"><span data-i18n="ph_last">Last name</span><input id="ofLast" name="last" type="text" autocomplete="family-name" required /></label>
+              <label class="of-field wide"><span data-i18n="ph_email">Email</span><input id="ofEmail" name="email" type="email" autocomplete="email" required /></label>
+              <label class="of-field wide"><span data-i18n="ph_phone">Phone</span><input id="ofPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required /></label>
+            </div>
+            <p class="of-err" id="ofErr" data-i18n="order_invalid" hidden></p>
+            <button class="cta" id="orderCta" type="submit">
+              <svg viewBox="0 0 24 24" class="wa" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.6-.1a13 13 0 0 1-5.7-5A6.6 6.6 0 0 1 6.9 9c0-.6.3-1.2.6-1.5.3-.4.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.2.4.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.2.5.1.7-.1l1-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3 0 .2 0 .7-.1 1Z"/></svg>
+              <span data-i18n="order_cta">Send order on WhatsApp</span>
+            </button>
+            <p class="of-note" data-i18n="order_note"></p>
+            <a class="of-direct" id="waDirect" href="https://wa.me/972535422650" target="_blank" rel="noopener" data-i18n="order_direct">Or message us directly on WhatsApp</a>
+          </form>
         </div>
-        <form class="order-form" id="orderForm" novalidate>
-          <div class="of-grid">
-            <label class="of-field"><span class="mono" data-i18n="ph_first">First name</span><input id="ofFirst" name="first" type="text" autocomplete="given-name" required /></label>
-            <label class="of-field"><span class="mono" data-i18n="ph_last">Last name</span><input id="ofLast" name="last" type="text" autocomplete="family-name" required /></label>
-            <label class="of-field wide"><span class="mono" data-i18n="ph_email">Email</span><input id="ofEmail" name="email" type="email" autocomplete="email" required /></label>
-            <label class="of-field wide"><span class="mono" data-i18n="ph_phone">Phone</span><input id="ofPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required /></label>
-          </div>
-          <p class="of-err mono" id="ofErr" data-i18n="order_invalid" hidden></p>
-          <button class="cta magnetic" id="orderCta" type="submit">
-            <span class="cta-glow" aria-hidden="true"></span>
-            <svg viewBox="0 0 24 24" class="wa" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.6-.1a13 13 0 0 1-5.7-5A6.6 6.6 0 0 1 6.9 9c0-.6.3-1.2.6-1.5.3-.4.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.2.4.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.2.5.1.7-.1l1-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3 0 .2 0 .7-.1 1Z"/></svg>
-            <span data-i18n="order_cta">Send order on WhatsApp</span>
-          </button>
-          <p class="of-note" data-i18n="order_note"></p>
-          <a class="of-direct mono" id="waDirect" href="https://wa.me/972535422650" target="_blank" rel="noopener" data-i18n="order_direct">Or message us directly on WhatsApp</a>
-        </form>
       </div>
     </section>
 
   </main>
 
-  <!-- ===== Footer HUD bar ===== -->
+  <!-- ===== Footer ===== -->
   <footer class="footer">
-    <div class="f-left mono"><span data-i18n="footer_copy">© 2026 LUMICAS</span></div>
-    <div class="f-mid">
-      <svg class="mark" viewBox="0 0 72 28" aria-hidden="true">
-        <g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="7" width="24" height="17" rx="6.5"/>
-          <rect x="45" y="7" width="24" height="17" rx="6.5"/>
-          <path d="M27 12 C32 8, 40 8, 45 12"/>
-        </g>
-      </svg>
-      <span class="mono" data-i18n="footer_note">AI smart eyewear</span>
-    </div>
-    <div class="f-right mono"><span data-i18n="credit">AS</span></div>
+    <svg class="mark" viewBox="0 0 72 28" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="7" width="24" height="17" rx="6.5"/>
+        <rect x="45" y="7" width="24" height="17" rx="6.5"/>
+        <path d="M27 12 C32 8, 40 8, 45 12"/>
+      </g>
+    </svg>
+    <p class="f-note" data-i18n="footer_note">AI smart eyewear</p>
+    <p class="f-copy" data-i18n="footer_copy">© 2026 LUMICAS</p>
+    <p class="f-credit" data-i18n="credit">AS</p>
   </footer>
 
-  <script src="i18n.js?v=1"></script>
-  <script src="script.js?v=1"></script>
+  <script src="i18n.js?v=2"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>
